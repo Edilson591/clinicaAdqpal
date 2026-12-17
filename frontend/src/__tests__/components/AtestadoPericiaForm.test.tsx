@@ -10,10 +10,10 @@ function FormUnderTest() {
   return <AtestadoPericiaForm data={data} setData={setData} formRef={createRef<HTMLDivElement>()} />;
 }
 
-describe("Atestado para perícia", () => {
+describe("Atestado pra fins de perícia federal", () => {
   it("aparece no menu Documentos", () => {
     const documents = navItems.find((item) => item.label === "Documentos");
-    expect(documents?.children).toEqual(expect.arrayContaining([expect.objectContaining({ label: "Atestado para perícia", path: "/documentos/atestado-pericia" })]));
+    expect(documents?.children).toEqual(expect.arrayContaining([expect.objectContaining({ label: "Atestado pra fins de perícia federal", path: "/documentos/atestado-pericia" })]));
   });
 
   it("permite preencher identificação e diagnósticos e reproduz os valores para impressão", () => {

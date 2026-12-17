@@ -32,7 +32,7 @@ export default function AtestadoPericiaPage() {
 
   const print = useReactToPrint({
     contentRef: formRef,
-    documentTitle: `Atestado para perícia - ${data.patient || "ADQPAL"}`,
+    documentTitle: `Atestado pra fins de perícia federal - ${data.patient || "ADQPAL"}`,
     pageStyle: `@page { size: A4 portrait; margin: 0; } body { margin: 0; background: white; }`,
   });
 
@@ -50,7 +50,7 @@ export default function AtestadoPericiaPage() {
         <Header />
         <div className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-start">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[#1E293B] dark:text-[#F1F5F9]">Atestado para perícia</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-[#1E293B] dark:text-[#F1F5F9]">Atestado pra fins de perícia federal</h1>
             <p className="text-sm text-[#94A3B8] dark:text-[#64748B] mt-1">Modelo de atestado médico para fins de perícia</p>
           </div>
           <ApacToolbar onPrint={() => print()} onClear={clear} />
