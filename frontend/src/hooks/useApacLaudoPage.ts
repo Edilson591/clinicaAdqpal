@@ -6,7 +6,7 @@ import { useSusProcedure } from "./useSusProcedure";
 import { sanitizeGeneratedHtml } from "../utils/sanitizeGeneratedHtml";
 
 export const CNS_LENGTH = 15;
-export const PROC_LENGTH = 8;
+export const PROC_LENGTH = 10;
 export const PROC_PRIMARY_LENGTH = 10;
 export const SEC_PROC_ROWS = [
   [21, 22, 23],
@@ -62,6 +62,7 @@ export interface ApacData {
   f48_doc: "cns" | "cpf" | null;
   f49_doc: string[];
   da: string[];
+  f53_validade: string[];
   f54_executante: string;
   f55_cnes_exec: string;
   _selectedPatientId: string;
@@ -114,6 +115,7 @@ export function emptyApacData(): ApacData {
     f48_doc: null,
     f49_doc: Array(CNS_LENGTH).fill(""),
     da: Array(6).fill(""),
+    f53_validade: Array(8).fill(""),
     f54_executante: "",
     f55_cnes_exec: "",
     _selectedPatientId: "",
@@ -219,7 +221,7 @@ function generateApacHtml(data: ApacData): string {
   <div class="s">AUTORIZAÇÃO</div>
   <div class="r"><div class="c" style="flex:2;"><div class="l">46 - NOME DO PROFISSIONAL AUTORIZADOR</div><div class="v">${d(data.f46_prof_aut)}</div></div><div class="c"><div class="l">47 - ÓRGÃO EMISSOR</div><div class="v">${d(data.f47_orgao)}</div></div><div class="c"><div class="l">52 - Nº AUTORIZAÇÃO (APAC)</div><div class="v">${d(data.f52_apac)}</div></div></div>
   <div class="r"><div class="c" style="max-width:78px;"><div class="l">48 - DOC</div><div class="v">${data.f48_doc === "cns" ? "CNS" : data.f48_doc === "cpf" ? "CPF" : ""}</div></div><div class="c" style="flex:2;"><div class="l">49 - Nº DOCUMENTO</div><div class="v">${cb(data.f49_doc)}</div></div></div>
-  <div class="r"><div class="c" style="max-width:95px;"><div class="l">50-DATA AUTORIZAÇÃO</div><div class="v">${db(data.da)}</div></div><div class="c" style="flex:2;"><div class="l">51 - ASSINATURA E CARIMBO</div></div><div class="c"><div class="l">53 - VALIDADE APAC</div></div></div>
+  <div class="r"><div class="c" style="max-width:95px;"><div class="l">50-DATA AUTORIZAÇÃO</div><div class="v">${db(data.da)}</div></div><div class="c" style="flex:2;"><div class="l">51 - ASSINATURA E CARIMBO</div></div><div class="c"><div class="l">53 - VALIDADE APAC</div><div class="v">${db(data.f53_validade)}</div></div></div>
 
   <div class="s">IDENTIFICAÇÃO DO ESTABELECIMENTO DE SAÚDE (EXECUTANTE)</div>
   <div class="r"><div class="c" style="flex:4;"><div class="l">54 - NOME FANTASIA</div><div class="v">${d(data.f54_executante)}</div></div><div class="c" style="max-width:90px;"><div class="l">55 - CNES</div><div class="v">${d(data.f55_cnes_exec)}</div></div></div>
@@ -324,7 +326,9 @@ export function useApacLaudoPage() {
     if (confirm("Deseja limpar todos os campos?")) {
       setData(emptyApacData());
       setErrors([]);
+      return true;
     }
+    return false;
   }, []);
 
   return {

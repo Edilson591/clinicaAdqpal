@@ -14,6 +14,8 @@ import type { CID10Record } from "../../services/cid";
 
 function parseDateToBoxes(dateStr: string | null): string[] {
   if (!dateStr) return Array(8).fill("");
+  const isoDate = /^(\d{4})-(\d{2})-(\d{2})(?:T|$)/.exec(dateStr);
+  if (isoDate) return (isoDate[3] + isoDate[2] + isoDate[1]).split("");
   const d = new Date(dateStr);
   if (isNaN(d.getTime())) return Array(8).fill("");
   const day = String(d.getDate()).padStart(2, "0");
@@ -37,7 +39,7 @@ function fillFromPatient(p: PatientResponse) {
       | "mas"
       | "fem"
       | null,
-    f5_prontuario: "",
+    f5_prontuario: p.registrationNumber ?? "",
     f6_cns: Array(15).fill(""),
     dn: parseDateToBoxes(p.dateOfBirth),
     f8_raca: "",
@@ -55,14 +57,6 @@ function fillFromPatient(p: PatientResponse) {
     f15_ibge: "",
     f16_uf: p.state ?? "AL",
     f17_cep: p.zipCode ?? "",
-    f18_proc: parsed.f18_proc ?? Array(10).fill(""),
-    f19_proc_nome: parsed.f19_proc_nome ?? "",
-    f20_qtde: "",
-    f36_diagnostico: "",
-    f37_cid_principal: "",
-    f38_cid_sec: "",
-    f39_cid_assoc: "",
-    f40_obs: "",
   };
 }
 
@@ -143,6 +137,13 @@ export default function ApacLaudoPage() {
     [update],
   );
 
+  const handleClearForm = useCallback(() => {
+    if (handleClear()) {
+      setSelectedPatientId("");
+      setSelectedDoctorId("");
+    }
+  }, [handleClear]);
+
   const doctorOptions = doctors.map((d) => ({
     value: d.id,
     label: d.username,
@@ -192,7 +193,7 @@ export default function ApacLaudoPage() {
               SUS
             </p>
           </div>
-          <ApacToolbar onPrint={handlePrint} onClear={handleClear} />
+          <ApacToolbar onPrint={handlePrint} onClear={handleClearForm} />
         </div>
 
         {errors.length > 0 && (

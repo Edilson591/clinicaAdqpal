@@ -1,0 +1,65 @@
+.atestado-scroll { overflow-x: auto; padding: 4px; }
+.atestado-paper {
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 14mm 10mm 8mm;
+  background: #fff;
+  box-shadow: 0 2px 12px #0002;
+  color: #000;
+  font: 10pt/1.16 Arial, sans-serif;
+}
+.atestado-paper p { margin: 0; }
+.atestado-paper header { margin-bottom: 4mm; text-align: center; }
+.atestado-paper header h2 { margin: 0 0 2mm; font-size: 11pt; font-weight: bold; text-decoration: underline; }
+.atestado-paper header p { font-size: 8pt; }
+.atestado-paper section, .atestado-section { margin-top: 4mm; }
+.atestado-identificacao label, .atestado-diagnostico { display: flex; align-items: baseline; gap: 1mm; }
+.atestado-identificacao label + label { margin-top: 1mm; }
+.atestado-paper input:not([type="radio"]) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  height: 5mm;
+  padding: 0 1mm;
+  border: 0;
+  border-bottom: 1px solid #555;
+  border-radius: 0;
+  background: transparent;
+  color: #000;
+  font: inherit;
+}
+.atestado-diagnostico { min-height: 5mm; }
+.atestado-diagnosticos { display: flex; align-items: flex-start; gap: 1mm; }
+.atestado-diagnosticos .atestado-multiline { flex: 1; min-width: 0; }
+.atestado-numeros { flex: none; line-height: 5mm; }
+.atestado-choice { display: flex; align-items: baseline; gap: 1mm; cursor: pointer; }
+.atestado-choice input { position: absolute; opacity: 0; }
+.atestado-choice input:focus-visible + .atestado-choice-mark { outline: 2px solid #1565c0; }
+.atestado-choice-mark { white-space: pre; }
+.atestado-multiline { background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(5mm - 1px), #777 calc(5mm - 1px), #777 5mm); }
+.atestado-multiline textarea { box-sizing: border-box; display: block; width: 100%; min-height: inherit; padding: 0; resize: vertical; border: 0; border-radius: 0; background: transparent; color: #000; font: 10pt/5mm Arial, sans-serif; }
+.atestado-multiline textarea:disabled { opacity: 1; }
+.atestado-print-value { display: none; }
+.atestado-declaracao { margin-top: 5mm !important; }
+.atestado-local-data { display: flex; gap: 2mm; margin-top: 3mm; }
+.atestado-local-data label { display: flex; width: 35mm; flex-direction: column; }
+.atestado-local-data label:first-child { width: 40mm; }
+.atestado-medico { display: flex; width: 52%; gap: 3mm; margin: 1mm auto 3mm; text-align: center; }
+.atestado-medico-assinatura { width: 45%; height: 5mm; margin: 0 auto; border-bottom: 1px solid #555; }
+.atestado-medico label { display: flex; min-width: 0; flex: 2; flex-direction: column; }
+.atestado-medico label + label { flex: 1; }
+.atestado-assinatura { width: 46%; height: 7mm; border-bottom: 1px solid #555; }
+.atestado-paper footer { margin-top: 3mm; font-size: 7pt; line-height: 1.1; }
+.atestado-paper footer > div { width: 27%; margin-bottom: 2mm; border-top: 2px solid #000; }
+
+@media print {
+  .atestado-paper { margin: 0; box-shadow: none; }
+  .atestado-paper input:not([type="radio"]), .atestado-paper textarea { display: none; }
+  .atestado-paper .atestado-print-value { display: block; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .atestado-identificacao .atestado-print-value, .atestado-diagnostico .atestado-print-value { flex: 1; min-height: 5mm; border-bottom: 1px solid #555; }
+  .atestado-local-data .atestado-print-value, .atestado-medico .atestado-print-value { min-height: 5mm; border-bottom: 1px solid #555; }
+  .atestado-multiline .atestado-print-value { min-height: inherit; font: 10pt/5mm Arial, sans-serif; }
+}

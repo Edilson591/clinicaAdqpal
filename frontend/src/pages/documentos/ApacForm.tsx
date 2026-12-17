@@ -651,8 +651,8 @@ export function ApacForm({
                   53 - PERÍODO DE VALIDADE DA APAC
                 </div>
                 <DateBoxRow
-                  values={Array(8).fill("")}
-                  onChange={() => {}}
+                  values={data.f53_validade}
+                  onChange={(v) => update("f53_validade", v)}
                   length={8}
                 />
               </div>

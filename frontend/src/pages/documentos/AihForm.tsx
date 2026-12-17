@@ -163,7 +163,6 @@ function Choice({
   return (
     <label className="aih-choice">
       <input type="checkbox" checked={selected} onChange={onSelect} />
-      <i>({selected ? "X" : " "})</i>
       <span>{children}</span>
     </label>
   );
@@ -214,14 +213,14 @@ export function AihForm({
       <div className="max-h-[calc(100dvh-18rem)] w-full overflow-auto print:max-h-none print:overflow-visible">
         <div className="flex min-w-max justify-center pb-2 print:min-w-0 print:pb-0">
           <div ref={formRef} id="aih-form" className="aih-page">
-            <div className="aih-annex">Anexo I</div>
             <header className="aih-header">
               <div className="aih-brand">
                 <div className="aih-sus-symbol"><span>SUS</span></div>
-                <div><b>Sistema<br />Único de<br />Saúde</b></div>
-                <div><b>Ministério<br />da<br />Saúde</b></div>
+                <div>Sistema<br />Único de<br />Saúde</div>
+                <div>Ministério<br />da<br />Saúde</div>
               </div>
-              <h2>LAUDO PARA SOLICITAÇÃO DE AUTORIZAÇÃO<br />DE INTERNAÇÃO HOSPITALAR</h2>
+              <h2><span>LAUDO PARA SOLICITAÇÃO DE AUTORIZAÇÃO<br />DE INTERNAÇÃO HOSPITALAR</span></h2>
+              <div className="aih-annex">Anexo I</div>
             </header>
 
             <Section title="Identificação do Estabelecimento de Saúde" className="aih-establishment">
@@ -317,64 +316,62 @@ export function AihForm({
       </div>
 
       <style>{`
-        .aih-page { width: 188mm; min-height: 270mm; background: #fff; color: #000; padding: 0; font-family: "Arial Narrow", Arial, sans-serif; box-shadow: 0 1px 5px #888; }
-        .aih-annex { height: 5mm; display: grid; place-items: center; font: 700 8pt Georgia, serif; }
-        .aih-header { height: 15mm; display: flex; border: .45mm solid #000; }
-        .aih-brand { width: 30%; display: flex; align-items: center; justify-content: space-around; border-right: .3mm solid #000; padding: 1mm; font-size: 6.5pt; line-height: 1.15; }
-        .aih-sus-symbol { width: 14mm; height: 10mm; display: grid; place-items: end center; border: .4mm solid #000; transform: skew(-4deg); }
-        .aih-sus-symbol span { background: #fff; padding: 0 1mm; font-size: 11pt; font-weight: 900; transform: skew(4deg); }
-        .aih-header h2 { flex: 1; display: grid; place-items: center; text-align: center; font-size: 13pt; font-style: italic; font-weight: 900; line-height: 1.05; }
-        .aih-section { position: relative; margin-top: 2mm; border: .45mm solid #000; border-radius: 3mm; overflow: visible; }
-        .aih-section h3 { position: absolute; z-index: 2; top: -2.6mm; left: 0; right: 0; margin: 0; text-align: center; font-size: 10pt; line-height: 5mm; font-weight: 900; }
-        .aih-section h3 span { background: #fff; padding: 0 2mm; }
-        .aih-section-body { height: 100%; padding-top: 2.5mm; overflow: hidden; border-radius: 3mm; }
-        .aih-establishment { height: 20mm; }
-        .aih-patient { height: 43mm; }
-        .aih-justification-section { height: 87mm; }
-        .aih-procedure { height: 31mm; }
-        .aih-external { height: 28mm; }
-        .aih-authorization { height: 31mm; }
-        .aih-establishment .aih-section-body, .aih-patient .aih-section-body, .aih-procedure .aih-section-body { display: flex; flex-direction: column; }
-        .aih-row { display: flex; flex: 1; min-height: 0; border-top: .25mm solid #000; }
+        .aih-page { width: 210mm; flex-shrink: 0; background: #fff; color: #000; padding: 3mm; font: 10pt Arial, Helvetica, sans-serif; box-shadow: 0 1px 5px #ddd; }
+        .aih-header { min-height: 13mm; display: flex; border: 1px solid #000; }
+        .aih-brand { display: flex; align-items: center; gap: 2mm; flex-shrink: 0; border-right: 1px solid #000; padding: 1mm 1.5mm; font-size: 7pt; line-height: 1.4; }
+        .aih-sus-symbol { border: 2px solid #000; padding: .5mm 1.25mm; font-size: 13pt; font-weight: 700; line-height: 1; }
+        .aih-header h2 { flex: 1; display: flex; align-items: center; justify-content: center; margin: 0; padding: 1mm 2mm; text-align: center; font-size: 11pt; font-style: italic; font-weight: 700; line-height: 1.4; }
+        .aih-annex { min-width: 11mm; border-left: 1px solid #000; padding: 1mm; text-align: right; font-size: 7pt; font-style: italic; white-space: nowrap; }
+        .aih-section { display: flex; flex-direction: column; }
+        .aih-section h3 { flex: none; margin: 0; padding: .5mm 1mm; background: #000; color: #fff; text-align: center; text-transform: uppercase; font-size: 10pt; line-height: 1.1; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .aih-section-body { flex: 1; min-height: 0; border-left: 1px solid #000; border-right: 1px solid #000; border-bottom: 1px solid #000; }
+        .aih-establishment { height: 22mm; }
+        .aih-patient { height: 47mm; }
+        .aih-justification-section { height: 78mm; }
+        .aih-procedure { height: 34mm; }
+        .aih-external { height: 32mm; }
+        .aih-authorization { height: 34mm; }
+        .aih-establishment .aih-section-body, .aih-patient .aih-section-body, .aih-procedure .aih-section-body, .aih-justification-section .aih-section-body { display: flex; flex-direction: column; }
+        .aih-row { display: flex; flex: 1; min-height: 0; border-top: 1px solid #000; }
         .aih-section-body > .aih-row:first-child { border-top: 0; }
-        .aih-field { flex: 1; min-width: 0; display: flex; flex-direction: column; border-right: .25mm solid #000; padding: .35mm .6mm; overflow: hidden; }
+        .aih-field { flex: 1; min-width: 0; display: flex; flex-direction: column; border-right: 1px solid #000; padding: .35mm .6mm; overflow: hidden; }
         .aih-field[class*="w-["] { flex: none; }
         .aih-field:last-child { border-right: 0; }
-        .aih-field > span { min-height: 2.7mm; font-size: 6.2pt; line-height: 1.05; overflow: hidden; }
-        .aih-field > input, .aih-field > textarea { flex: 1; min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; font: 700 8.5pt "Arial Narrow", Arial, sans-serif; padding: 0 .4mm; resize: none; }
+        .aih-field > span { flex-shrink: 0; font-size: 7pt; line-height: 1.1; white-space: nowrap; overflow: hidden; }
+        .aih-field > input, .aih-field > textarea { flex: 1; min-width: 0; min-height: 0; width: 100%; border: 0; outline: 0; background: transparent; color: #000; font: 700 10pt Arial, Helvetica, sans-serif; padding: 1px 2px; resize: none; }
         .aih-field > input:focus, .aih-field > textarea:focus { background: #fffde7; }
-        .aih-box-grid { display: flex; flex: 1; align-items: end; width: 100%; }
-        .aih-box { flex: 1; min-width: 0; width: auto; height: 4.3mm; border: .2mm solid #000; border-right: 0; text-align: center; font: 700 8pt Arial, sans-serif; outline: 0; padding: 0; background: transparent; }
-        .aih-box:last-child { border-right: .2mm solid #000; }
+        .aih-box-grid { display: flex; flex: 1; align-items: center; gap: 1px; width: 100%; }
+        .aih-box { flex: 1; min-width: 0; max-width: 16px; height: 17px; border: 1px solid #000; text-align: center; font: 700 10pt Arial, sans-serif; outline: 0; padding: 0; background: transparent; color: #000; }
         .aih-box:focus { background: #fffde7; }
-        .aih-date { flex: 1; display: flex; align-items: end; justify-content: center; gap: .5mm; padding-bottom: .5mm; }
-        .aih-date input { width: 5mm; border: 0; border-bottom: .2mm solid #000; outline: 0; text-align: center; font: 700 8.5pt Arial, sans-serif; }
-        .aih-date input.year { width: 8mm; }
-        .aih-date b { font-size: 9pt; }
+        .aih-date { flex: 1; display: flex; align-items: center; gap: 1px; }
+        .aih-date input { flex: 1; width: 8mm; min-width: 0; max-width: 8mm; height: 17px; border: 1px solid #000; outline: 0; text-align: center; background: transparent; color: #000; font: 700 10pt Arial, sans-serif; }
+        .aih-date input.year { flex: 1.5; width: 13mm; max-width: 13mm; }
+        .aih-date input:focus { background: #fffde7; }
+        .aih-date b { font-size: 10pt; }
         .aih-sex > div { flex: 1; display: flex; align-items: center; justify-content: space-around; font-size: 7pt; }
         .aih-sex label { display: flex; align-items: center; gap: 1mm; }
-        .aih-sex button { width: 5mm; height: 5mm; border: .25mm solid #000; background: #fff; font: 700 8pt Arial; padding: 0; }
-        .aih-text { border-top: .25mm solid #000; }
-        .aih-signs { height: 42mm; border-top: 0; }
-        .aih-conditions { height: 18mm; background-image: linear-gradient(to right, transparent 58%, #000 58%, #000 calc(58% + .2mm), transparent calc(58% + .2mm)); }
-        .aih-results { height: 18mm; }
-        .aih-diagnosis-row { height: 8.5mm; flex: none; }
+        .aih-sex button { width: 14px; height: 14px; border: 1px solid #000; background: #fff; font: 700 9pt Arial; padding: 0; }
+        .aih-text { border-top: 1px solid #000; border-right: 0; }
+        .aih-signs { flex: 2; border-top: 0; }
+        .aih-conditions, .aih-results { flex: 1; }
+        .aih-diagnosis-row { flex: none; height: 9mm; }
         .aih-document-type { width: 17%; flex: none; }
         .aih-document-type > div { flex: 1; display: flex; align-items: center; justify-content: space-around; }
-        .aih-choice { display: flex; align-items: center; gap: .4mm; white-space: nowrap; cursor: pointer; font-size: 6.2pt; font-weight: 700; }
-        .aih-choice input { position: absolute; opacity: 0; pointer-events: none; }
-        .aih-choice i { font-style: normal; font-family: monospace; }
-        .aih-external-main { height: 17mm; display: flex; }
-        .aih-accidents { width: 25%; display: flex; flex-direction: column; justify-content: space-around; padding: .5mm 1mm; border-right: .25mm solid #000; }
+        .aih-choice { display: flex; align-items: center; gap: .5mm; white-space: nowrap; cursor: pointer; font-size: 6.5pt; }
+        .aih-choice input { appearance: none; position: relative; flex: none; width: 12px; height: 12px; margin: 0; border: 1px solid #333; background: #fff; cursor: pointer; }
+        .aih-choice input:checked::before { content: "X"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font: 700 10px Arial, sans-serif; }
+        .aih-choice input:focus-visible { outline: 2px solid #1565c0; outline-offset: 1px; }
+        .aih-external-main { height: 18mm; display: flex; }
+        .aih-accidents { width: 25%; display: flex; flex-direction: column; justify-content: space-around; padding: .5mm 1mm; border-right: 1px solid #000; }
         .aih-external-fields { width: 75%; display: flex; flex-direction: column; }
         .aih-external-fields .aih-row:first-child { border-top: 0; }
-        .aih-previdencia { height: 9.5mm; display: flex; align-items: center; justify-content: space-around; border-top: .25mm solid #000; padding: 0 1mm; }
-        .aih-previdencia > span { font-size: 6.2pt; font-weight: 700; }
+        .aih-previdencia { min-height: 8mm; display: flex; align-items: center; justify-content: space-around; gap: 1mm; border-top: 1px solid #000; padding: 0 1mm; }
+        .aih-previdencia > span { font-size: 6.5pt; font-weight: 700; }
         .aih-authorization .aih-section-body { display: flex; }
-        .aih-auth-left { width: 67%; display: flex; flex-direction: column; border-right: .25mm solid #000; }
+        .aih-auth-left { width: 67%; display: flex; flex-direction: column; border-right: 1px solid #000; }
         .aih-auth-left .aih-row:first-child { border-top: 0; }
         .aih-number-aih { width: 33%; flex: none; border: 0; }
-        @media print { .aih-page { box-shadow: none; } }
+        @media print { .aih-page { box-shadow: none; } input:focus, textarea:focus { background: transparent !important; } }
       `}</style>
     </div>
   );

@@ -50,6 +50,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Laudo APAC", icon: FilePlus, path: "/documentos/apac" },
       { label: "Laudo AIH", icon: FilePlus, path: "/documentos/aih" },
+      { label: "Atestado para perícia", icon: FileSignature, path: "/documentos/atestado-pericia" },
       { label: "Receituário", icon: FileSignature, path: "/documentos/receituario" },
       { label: "Administrativo", icon: Files, path: "/documentos/administrativo" },
     ],
