@@ -47,7 +47,7 @@ function SidebarContent({ expanded, user, logout }: SidebarContentProps) {
       <div className="mx-4 h-px bg-[#E5E7EB] dark:bg-[#334155] shrink-0" />
 
       {/* Nav */}
-      <nav className="flex-1 py-4 px-3 flex flex-col gap-0.5 overflow-hidden">
+      <nav className="flex-1 py-4 px-3 flex flex-col gap-0.5 overflow-auto">
         {navItems
           .filter((item) => !item.adminOnly || canAccessDocumentos)
           .filter((item) => !item.financialOnly || canAccessFinanceiro)
@@ -106,7 +106,7 @@ function SidebarContent({ expanded, user, logout }: SidebarContentProps) {
                         }
                       >
                         <CIcon size={15} className="shrink-0" />
-                        <span className="whitespace-nowrap overflow-hidden">{cLabel}</span>
+                        <span className="whitespace-rap overflow-hidden">{cLabel}</span>
                       </NavLink>
                     ))}
                   </div>
