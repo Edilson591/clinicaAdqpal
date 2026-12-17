@@ -10,7 +10,7 @@ export function AtestadoPericiaForm({ data, setData, formRef }: Props) {
     return <><input aria-label={label} value={data[key]} disabled={disabled} onChange={(event) => setText(key, event.target.value)} /><span className="atestado-print-value">{disabled ? "" : data[key]}</span></>;
   }
   function text(label: string, key: TextKey, rows: number, disabled = false) {
-    return <div className="atestado-multiline" style={{ minHeight: `${rows * 5}mm` }}><textarea aria-label={label} rows={rows} value={data[key]} disabled={disabled} onChange={(event) => setText(key, event.target.value)} /><div className="atestado-print-value">{disabled ? "" : data[key]}</div></div>;
+    return <div className="atestado-multiline" style={{ minHeight: `${rows * 5}mm` }}><div className="atestado-lines" aria-hidden="true">{Array.from({ length: rows }, (_, index) => <div key={index} />)}</div><textarea aria-label={label} rows={rows} value={data[key]} disabled={disabled} onChange={(event) => setText(key, event.target.value)} /><div className="atestado-print-value">{disabled ? "" : data[key]}</div></div>;
   }
   function choice(name: "exams" | "incapacity" | "irreversible", value: "sim" | "nao", label: string, disabled = false) {
     return <label className="atestado-choice"><input type="radio" aria-label={label} name={name} checked={data[name] === value} disabled={disabled} onChange={() => setData((previous) => ({ ...previous, [name]: value, ...(name === "incapacity" && value === "nao" ? { irreversible: "" as Answer } : {}) }))} /><span aria-hidden="true" className="atestado-choice-mark">({data[name] === value && !disabled ? "X" : " "})</span><span>{label}</span></label>;

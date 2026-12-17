@@ -9,6 +9,7 @@
   box-shadow: 0 2px 12px #0002;
   color: #000;
   font: 10pt/1.16 Arial, sans-serif;
+  zoom: 0.85;
 }
 .atestado-paper p { margin: 0; }
 .atestado-paper header { margin-bottom: 4mm; text-align: center; }
@@ -39,8 +40,10 @@
 .atestado-choice input { position: absolute; opacity: 0; }
 .atestado-choice input:focus-visible + .atestado-choice-mark { outline: 2px solid #1565c0; }
 .atestado-choice-mark { white-space: pre; }
-.atestado-multiline { background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(5mm - 1px), #777 calc(5mm - 1px), #777 5mm); }
-.atestado-multiline textarea { box-sizing: border-box; display: block; width: 100%; min-height: inherit; padding: 0; resize: vertical; border: 0; border-radius: 0; background: transparent; color: #000; font: 10pt/5mm Arial, sans-serif; }
+.atestado-multiline { position: relative; }
+.atestado-lines { position: absolute; inset: 0 0 auto; pointer-events: none; }
+.atestado-lines > div { box-sizing: border-box; height: 5mm; border-bottom: 1px solid #777; }
+.atestado-multiline textarea { position: relative; box-sizing: border-box; display: block; width: 100%; min-height: inherit; padding: 0; resize: vertical; border: 0; border-radius: 0; background: transparent; color: #000; font: 10pt/5mm Arial, sans-serif; }
 .atestado-multiline textarea:disabled { opacity: 1; }
 .atestado-print-value { display: none; }
 .atestado-declaracao { margin-top: 5mm !important; }
@@ -56,10 +59,16 @@
 .atestado-paper footer > div { width: 27%; margin-bottom: 2mm; border-top: 2px solid #000; }
 
 @media print {
-  .atestado-paper { margin: 0; box-shadow: none; }
+  .atestado-paper {
+    margin: 0 auto;
+    min-height: 0;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
   .atestado-paper input:not([type="radio"]), .atestado-paper textarea { display: none; }
   .atestado-paper .atestado-print-value { display: block; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .atestado-identificacao .atestado-print-value, .atestado-diagnostico .atestado-print-value { flex: 1; min-height: 5mm; border-bottom: 1px solid #555; }
+  .atestado-identificacao .atestado-print-value, .atestado-diagnostico .atestado-print-value { box-sizing: border-box; flex: 1; min-height: 5mm; padding: 0 1mm; border-bottom: 1px solid #555; }
   .atestado-local-data .atestado-print-value, .atestado-medico .atestado-print-value { min-height: 5mm; border-bottom: 1px solid #555; }
-  .atestado-multiline .atestado-print-value { min-height: inherit; font: 10pt/5mm Arial, sans-serif; }
+  .atestado-multiline .atestado-print-value { position: relative; min-height: inherit; font: 10pt/5mm Arial, sans-serif; }
 }
