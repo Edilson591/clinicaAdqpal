@@ -1,0 +1,11 @@
+# Plataforma ADQPAL
+
+> A ADQPAL é uma plataforma de gestão clínica destinada a profissionais de saúde e instituições médicas. O acesso ao sistema é restrito a usuários autorizados.
+
+## Informações públicas
+
+- [Termos de uso](/termos-de-uso): condições de uso da plataforma.
+- [Política de privacidade](/politica-de-privacidade): informações sobre tratamento de dados pessoais.
+- [Política de cookies](/politica-de-cookies): informações sobre cookies.
+- [Solicitação de privacidade](/privacidade/solicitacao): canal para exercer direitos relacionados a dados pessoais.
+- [Contato sobre privacidade](mailto:privacidade@adqpal.com.br): contato do encarregado de dados informado na política de privacidade.
