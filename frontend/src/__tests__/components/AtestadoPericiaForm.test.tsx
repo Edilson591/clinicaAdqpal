@@ -19,12 +19,21 @@ describe("Atestado pra fins de perícia federal", () => {
   it("permite preencher identificação e diagnósticos e reproduz os valores para impressão", () => {
     render(<FormUnderTest />);
     fireEvent.change(screen.getByLabelText("Nome do paciente"), { target: { value: "Maria Silva" } });
-    fireEvent.change(screen.getByLabelText("Diagnósticos e CID 10"), { target: { value: "Dor lombar - M54.5\nOutro diagnóstico - F32" } });
+    const diagnoses = ["Dor lombar - M54.5", "Outro diagnóstico - F32", "Diabetes - E11", "Hipertensão - I10"];
+    diagnoses.forEach((diagnosis, index) => {
+      fireEvent.change(screen.getByLabelText(`Diagnóstico e CID 10 ${index + 1}`), { target: { value: diagnosis } });
+    });
     expect(screen.getByLabelText("Nome do paciente")).toHaveValue("Maria Silva");
     expect(screen.getByText("Maria Silva")).toBeInTheDocument();
-    expect(screen.getByLabelText("Diagnósticos e CID 10")).toHaveAttribute("rows", "4");
-    expect(screen.getByText(/1\)/).textContent).toContain("4)");
-    expect(screen.getByText(/Outro diagnóstico - F32/, { selector: ".atestado-print-value" })).toBeInTheDocument();
+    diagnoses.forEach((diagnosis, index) => {
+      expect(screen.getByLabelText(`Diagnóstico e CID 10 ${index + 1}`)).toHaveValue(diagnosis);
+      expect(screen.getByText(diagnosis, { selector: ".atestado-print-value" })).toBeInTheDocument();
+    });
+    fireEvent.change(screen.getByLabelText("Diagnóstico e CID 10 2"), { target: { value: "Diagnóstico atualizado - F33" } });
+    expect(screen.getByLabelText("Diagnóstico e CID 10 1")).toHaveValue(diagnoses[0]);
+    expect(screen.getByLabelText("Diagnóstico e CID 10 2")).toHaveValue("Diagnóstico atualizado - F33");
+    expect(screen.queryByText(diagnoses[1], { selector: ".atestado-print-value" })).not.toBeInTheDocument();
+    expect(screen.getByText("Diagnóstico atualizado - F33", { selector: ".atestado-print-value" })).toBeInTheDocument();
   });
 
   it("habilita campos condicionais e não imprime resposta incompatível", () => {

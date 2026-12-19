@@ -33,9 +33,6 @@
   font: inherit;
 }
 .atestado-diagnostico { min-height: 5mm; }
-.atestado-diagnosticos { display: flex; align-items: flex-start; gap: 1mm; }
-.atestado-diagnosticos .atestado-multiline { flex: 1; min-width: 0; }
-.atestado-numeros { flex: none; line-height: 5mm; }
 .atestado-choice { display: flex; align-items: baseline; gap: 1mm; cursor: pointer; }
 .atestado-choice input { position: absolute; opacity: 0; }
 .atestado-choice input:focus-visible + .atestado-choice-mark { outline: 2px solid #1565c0; }
@@ -43,7 +40,7 @@
 .atestado-multiline { position: relative; }
 .atestado-lines { position: absolute; inset: 0 0 auto; pointer-events: none; }
 .atestado-lines > div { box-sizing: border-box; height: 5mm; border-bottom: 1px solid #777; }
-.atestado-multiline textarea { position: relative; box-sizing: border-box; display: block; width: 100%; min-height: inherit; padding: 0; resize: vertical; border: 0; border-radius: 0; background: transparent; color: #000; font: 10pt/5mm Arial, sans-serif; }
+.atestado-multiline textarea { position: relative; box-sizing: border-box; display: block; width: 100%; min-height: inherit; padding: 0; resize: none; border: 0; border-radius: 0; background: transparent; color: #000; font: 10pt/5mm Arial, sans-serif; }
 .atestado-multiline textarea:disabled { opacity: 1; }
 .atestado-print-value { display: none; }
 .atestado-declaracao { margin-top: 5mm !important; }

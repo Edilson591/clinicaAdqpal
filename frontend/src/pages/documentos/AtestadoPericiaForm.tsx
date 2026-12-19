@@ -1,7 +1,7 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import type { Answer, AtestadoData } from "./atestadoPericiaData";
 
-type TextKey = "patient" | "document" | "diagnoses" | "examDetails" | "consequences" | "incapacityReason" | "rest" | "place" | "date" | "doctor" | "crm";
+type TextKey = "patient" | "document" | "examDetails" | "consequences" | "incapacityReason" | "rest" | "place" | "date" | "doctor" | "crm";
 type Props = { data: AtestadoData; setData: Dispatch<SetStateAction<AtestadoData>>; formRef: RefObject<HTMLDivElement | null> };
 
 export function AtestadoPericiaForm({ data, setData, formRef }: Props) {
@@ -20,7 +20,7 @@ export function AtestadoPericiaForm({ data, setData, formRef }: Props) {
     <header><h2>MODELO DE ATESTADO MÉDICO PARA FINS DE PERÍCIA</h2><p>(Elaborado de acordo com a Resolução CFM n.º 1.658/2002, com alterações feitas pela Resolução CFM 1.851/2008)<sup>1</sup></p></header>
     <p>Atesto, para fins de comprovação junto à Perícia Oficial da Previdência Social ou do Poder Judiciário, que examinei o paciente abaixo indicado, cuja identidade foi por mim conferida, nos termos do art. 4º da Resolução CFM n.º 1.658/2002, e constatei que o examinado é portador da(s) patologia(s) relacionada(s) adiante, com as consequências descritas a seguir:</p>
     <div className="atestado-section atestado-identificacao"><label>Nome do paciente: {field("Nome do paciente", "patient")}</label><label>Número do documento de identificação (documento com foto): {field("Número do documento de identificação", "document")}</label></div>
-    <section><p>- Diagnóstico: patologias verificadas e respectiva classificação CID 10</p><div className="atestado-diagnosticos"><div className="atestado-numeros" aria-hidden="true">1)<br />2)<br />3)<br />4)</div>{text("Diagnósticos e CID 10", "diagnoses", 4)}</div></section>
+    <section><p>- Diagnóstico: patologias verificadas e respectiva classificação CID 10</p><div className="atestado-diagnosticos">{data.diagnoses.map((diagnosis, index) => <label className="atestado-diagnostico" key={index}><span aria-hidden="true">{index + 1})</span><input aria-label={`Diagnóstico e CID 10 ${index + 1}`} value={diagnosis} onChange={(event) => { const value = event.target.value; setData((previous) => ({ ...previous, diagnoses: previous.diagnoses.map((item, itemIndex) => itemIndex === index ? value : item) })); }} /><span className="atestado-print-value">{diagnosis}</span></label>)}</div></section>
     <section><p>- O paciente se submeteu ou apresentou resultados de exames complementares?</p>{choice("exams", "nao", "Não")}{choice("exams", "sim", "Sim. Quais (descrição breve e resultado)?")}{text("Descrição e resultado dos exames", "examDetails", 3, data.exams !== "sim")}</section>
     <section><p>- Quais as consequências da(s) patologia(s) constatada(s) para a saúde do paciente?<br />Quais as funções ou sentidos de que está o paciente privado ou limitado em virtude das patologias verificadas?</p>{text("Consequências e limitações", "consequences", 3)}</section>
     <section><p>A(s) patologia(s) constatada(s) o incapacita(m) para o trabalho?</p>{choice("incapacity", "nao", "Não")}{choice("incapacity", "sim", "Sim. Por quê?")}{text("Justificativa da incapacidade", "incapacityReason", 4, data.incapacity !== "sim")}</section>
