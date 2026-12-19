@@ -13,9 +13,43 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/auth2fa", "destination": "/index.html" },
+    { "source": "/esqueceu-a-senha", "destination": "/index.html" },
+    { "source": "/esqueceu-a-senha/sucesso", "destination": "/index.html" },
+    { "source": "/reset-password", "destination": "/index.html" },
+    { "source": "/reset-password/sucesso", "destination": "/index.html" },
+    { "source": "/reset-password/expirado", "destination": "/index.html" },
+    { "source": "/politica-de-privacidade", "destination": "/index.html" },
+    { "source": "/termos-de-uso", "destination": "/index.html" },
+    { "source": "/politica-de-cookies", "destination": "/index.html" },
+    { "source": "/privacidade/solicitacao", "destination": "/index.html" },
+    { "source": "/dashboard", "destination": "/index.html" },
+    { "source": "/pacientes", "destination": "/index.html" },
+    { "source": "/pacientes/novo", "destination": "/index.html" },
+    { "source": "/pacientes/:id/editar", "destination": "/index.html" },
+    { "source": "/pacientes/:id/historico", "destination": "/index.html" },
+    { "source": "/agenda", "destination": "/index.html" },
+    { "source": "/agenda/nova", "destination": "/index.html" },
+    { "source": "/prontuarios", "destination": "/index.html" },
+    { "source": "/prontuarios/novo", "destination": "/index.html" },
+    { "source": "/prontuarios/:id/editar", "destination": "/index.html" },
+    { "source": "/documentos/apac", "destination": "/index.html" },
+    { "source": "/documentos/aih", "destination": "/index.html" },
+    { "source": "/documentos/atestado-pericia", "destination": "/index.html" },
+    { "source": "/documentos/receituario", "destination": "/index.html" },
+    { "source": "/documentos/administrativo", "destination": "/index.html" },
+    { "source": "/rh", "destination": "/index.html" },
+    { "source": "/rh/novo", "destination": "/index.html" },
+    { "source": "/rh/:id/editar", "destination": "/index.html" },
+    { "source": "/configuracoes/usuarios", "destination": "/index.html" },
+    { "source": "/configuracoes/usuarios/novo", "destination": "/index.html" },
+    { "source": "/configuracoes/usuarios/:id/editar", "destination": "/index.html" },
+    { "source": "/perfil", "destination": "/index.html" },
+    { "source": "/financeiro", "destination": "/index.html" },
+    { "source": "/financeiro/nova", "destination": "/index.html" },
+    { "source": "/financeiro/transacoes", "destination": "/index.html" },
+    { "source": "/filiacao", "destination": "/index.html" }
   ]
 }
