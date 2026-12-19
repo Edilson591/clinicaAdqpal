@@ -1,6 +1,14 @@
 {
   "headers": [
     {
+      "source": "/",
+      "headers": [
+        { "key": "Vary", "value": "Accept" },
+        { "key": "Link", "value": "<https://adqpal.com.br/>; rel=\"canonical\", </index.md>; rel=\"alternate\"; type=\"text/markdown\"" }
+      ]
+    },
+    { "source": "/index.md", "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }] },
+    {
       "source": "/(.*)",
       "headers": [
         { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests" },
@@ -13,7 +21,8 @@
     }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/index.html" },
+    { "source": "/", "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }], "missing": [{ "type": "header", "key": "accept", "value": ".*text/markdown\\s*;\\s*q=0(\\.0*)?(\\s*,|\\s*$).*" }], "destination": "/index.md" },
+    { "source": "/", "destination": "/home.html" },
     { "source": "/login", "destination": "/index.html" },
     { "source": "/auth2fa", "destination": "/index.html" },
     { "source": "/esqueceu-a-senha", "destination": "/index.html" },

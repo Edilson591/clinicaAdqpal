@@ -9,6 +9,10 @@ export function LgpdFooter() {
         Instituto ADQPAL © {new Date().getFullYear()}
       </p>
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <a href="/sobre.html" className="text-xs text-[#38a169] hover:text-[#287a50] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38a169] rounded-sm">Sobre</a>
+        <span className="text-[#CBD5E0] text-xs select-none">·</span>
+        <a href="/contato.html" className="text-xs text-[#38a169] hover:text-[#287a50] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38a169] rounded-sm">Contato</a>
+        <span className="text-[#CBD5E0] text-xs select-none">·</span>
         <Link
           to="/politica-de-privacidade"
           className="text-xs text-[#38a169] hover:text-[#287a50] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38a169] rounded-sm"

@@ -1,5 +1,14 @@
 <IfModule mod_headers.c>
-  Header add Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+  Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  Header add Link "<https://adqpal.com.br/>; rel=\"canonical\", </index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=adqpal_home
+  Header merge Vary "Accept" env=adqpal_home
+</IfModule>
+
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/$" adqpal_home
+</IfModule>
+<IfModule mod_mime.c>
+  AddType text/markdown .md
 </IfModule>
 
 ErrorDocument 404 /404.html
@@ -7,6 +16,10 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{HTTP:Accept} !text/markdown\s*;\s*q=0(\.0*)?(\s*,|\s*$) [NC]
+  RewriteRule ^$ /index.md [L]
+  RewriteRule ^$ /home.html [L]
   RewriteRule ^index\.html$ - [L]
   # Only application routes are rewritten. Missing files and unknown routes
   # are left to Apache so that ErrorDocument receives a real 404 status.

@@ -41,5 +41,8 @@ describe("publicação das rotas", () => {
     expect(urls).toContain("https://adqpal.com.br/termos-de-uso");
     expect(urls.every((url) => url?.startsWith("https://adqpal.com.br/"))).toBe(true);
     expect(read("public/robots.txt")).toContain("Sitemap: https://adqpal.com.br/sitemap.xml");
+    for (const entry of [...sitemap.getElementsByTagName("url")]) {
+      expect(entry.getElementsByTagName("lastmod")[0]?.textContent).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
   });
 });

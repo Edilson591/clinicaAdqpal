@@ -1,4 +1,16 @@
 User-agent: *
 Allow: /
+# A autorização de uso aplica-se ao conteúdo público.
+Content-Signal: search=yes, ai-train=yes
+Disallow: /dashboard
+Disallow: /pacientes
+Disallow: /agenda
+Disallow: /prontuarios
+Disallow: /documentos
+Disallow: /rh
+Disallow: /configuracoes
+Disallow: /perfil
+Disallow: /financeiro
+Disallow: /filiacao
 
 Sitemap: https://adqpal.com.br/sitemap.xml

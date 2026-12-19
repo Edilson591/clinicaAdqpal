@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://adqpal.com.br/login</loc></url>
-  <url><loc>https://adqpal.com.br/politica-de-privacidade</loc></url>
-  <url><loc>https://adqpal.com.br/termos-de-uso</loc></url>
-  <url><loc>https://adqpal.com.br/politica-de-cookies</loc></url>
-  <url><loc>https://adqpal.com.br/privacidade/solicitacao</loc></url>
+  <url><loc>https://adqpal.com.br/login</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://adqpal.com.br/sobre.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://adqpal.com.br/contato.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://adqpal.com.br/politica-de-privacidade</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://adqpal.com.br/termos-de-uso</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://adqpal.com.br/politica-de-cookies</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://adqpal.com.br/privacidade/solicitacao</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>
