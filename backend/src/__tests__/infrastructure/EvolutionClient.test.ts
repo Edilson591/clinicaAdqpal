@@ -68,10 +68,16 @@ describe("EvolutionClient", () => {
   });
 
   it("classifies authentication failures without provider details", async () => {
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
     requestMock.mockRejectedValue({ response: { status: 401, data: { apiKey: "api-secret" } } });
     await expect(new EvolutionClient(config).fetchInstance()).rejects.toMatchObject({
       kind: "UNAUTHORIZED",
     } satisfies Partial<EvolutionClientError>);
+    expect(log).toHaveBeenCalledWith("[Evolution] Falha na requisição", {
+      operation: "fetchInstances", kind: "UNAUTHORIZED", httpStatus: 401,
+    });
+    expect(JSON.stringify(log.mock.calls)).not.toContain("api-secret");
+    log.mockRestore();
   });
 
   it("uses logout and never the instance delete endpoint", async () => {

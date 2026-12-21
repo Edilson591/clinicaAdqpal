@@ -104,13 +104,32 @@ export class EvolutionClient {
       if (isProviderError(response.data)) throw new EvolutionClientError("INVALID_RESPONSE");
       return response.data;
     } catch (error) {
-      if (error instanceof EvolutionClientError) throw error;
       const status = isRecord(error) && isRecord(error.response) ? error.response.status : undefined;
-      if (status === 401 || status === 403) throw new EvolutionClientError("UNAUTHORIZED");
-      if (status === 404) throw new EvolutionClientError("NOT_FOUND");
-      throw new EvolutionClientError("UNAVAILABLE");
+      const kind = error instanceof EvolutionClientError
+        ? error.kind
+        : status === 401 || status === 403 ? "UNAUTHORIZED"
+          : status === 404 ? "NOT_FOUND" : "UNAVAILABLE";
+      const safeCodes = ["ECONNABORTED", "ECONNREFUSED", "ECONNRESET", "ENOTFOUND", "ETIMEDOUT", "EAI_AGAIN", "ERR_TLS_CERT_ALTNAME_INVALID", "CERT_HAS_EXPIRED", "UNABLE_TO_VERIFY_LEAF_SIGNATURE"];
+      const code = isRecord(error) && typeof error.code === "string" && safeCodes.includes(error.code)
+        ? error.code : undefined;
+      console.error("[Evolution] Falha na requisição", {
+        operation: operationName(request.url),
+        kind,
+        ...(typeof status === "number" ? { httpStatus: status } : {}),
+        ...(code ? { code } : {}),
+      });
+      throw new EvolutionClientError(kind);
     }
   }
+}
+
+function operationName(url: string | undefined): string {
+  if (url === "/instance/fetchInstances") return "fetchInstances";
+  if (url?.startsWith("/instance/connectionState/")) return "connectionState";
+  if (url?.startsWith("/instance/connect/")) return "connect";
+  if (url?.startsWith("/instance/logout/")) return "logout";
+  if (url?.startsWith("/message/sendText/")) return "sendText";
+  return "unknown";
 }
 
 function parseInstance(value: unknown): EvolutionInstance {
