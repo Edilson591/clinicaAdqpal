@@ -17,13 +17,14 @@ import { EncryptionService } from "../../infrastructure/services/EncryptionServi
 import { CreateMedicalRecord } from "../../application/use-cases/CreateMedicalRecord";
 import { CachedPatientRepository } from "../../infrastructure/cache/CachedPatientRepository";
 import { getRedisClient } from "../../infrastructure/cache/RedisClient";
+import { optionalRepositoryCache } from "../../infrastructure/cache/optionalRepositoryCache";
+import type { IPatientRepository } from "../../domain/repositories/IPatientRepository";
 import { NotFoundError } from "../../domain/errors/DomainError";
 
-const patientRepository = new CachedPatientRepository(
+const patientRepository = optionalRepositoryCache<IPatientRepository>(
   new PrismaPatientRepository(prisma),
-  getRedisClient(),
+  (repository) => new CachedPatientRepository(repository, getRedisClient()),
 );
-// const patientRepository = new PrismaPatientRepository(prisma);
 const medicalRecordRepository = new PrismaMedicalRecordRepository(prisma);
 const auditService = new AuditService(new PrismaAuditLogRepository(prisma));
 const crypto = new EncryptionService();

@@ -18,14 +18,15 @@ import { PrismaAuditLogRepository } from "../../infrastructure/repositories/Pris
 import { AuditService } from "../../application/services/AuditService";
 import { getRedisClient } from "../../infrastructure/cache/RedisClient";
 import { CacheMedicalRecord } from "../../infrastructure/cache/CacheMedicalRecord";
+import { optionalRepositoryCache } from "../../infrastructure/cache/optionalRepositoryCache";
+import type { IMedicalRecordRepository } from "../../domain/repositories/IMedicalRecordRepository";
 import { NotFoundError } from "../../domain/errors/DomainError";
 
-// const medicalRecordRepository = new PrismaMedicalRecordRepository(prisma);
 const auditService = new AuditService(new PrismaAuditLogRepository(prisma));
 
-const medicalRecordRepository = new CacheMedicalRecord(
+const medicalRecordRepository = optionalRepositoryCache<IMedicalRecordRepository>(
   new PrismaMedicalRecordRepository(prisma),
-  getRedisClient(),
+  (repository) => new CacheMedicalRecord(repository, getRedisClient()),
 );
 const ROLE_DOCTOR = 3;
 

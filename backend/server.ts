@@ -3,7 +3,6 @@ import app from "./src/interfaces/http/app";
 import { startNotificationWorker } from "./src/infrastructure/queue/NotificationWorker";
 import { startNotificationOutboxDispatcher } from "./src/infrastructure/queue/NotificationOutboxDispatcher";
 import { startSusSyncCron } from "./src/infrastructure/cron/SusSyncCron";
-import { getRedisClient } from "./src/infrastructure/cache/RedisClient";
 // import { startNotaFiscalWorker } from "./src/infrastructure/queue/NotasFiscalWorker";
 
 const PORT = Number(process.env.PORT) || 3333;
@@ -15,7 +14,6 @@ if (process.env.VERCEL !== "1") {
   startSusSyncCron();
 }
 // startNotaFiscalWorker();
-getRedisClient();
 
 if (process.env.VERCEL !== "1") {
   app.listen(PORT, () => {

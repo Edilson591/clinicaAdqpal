@@ -32,10 +32,12 @@ import { PrismaAuditLogRepository } from "../../infrastructure/repositories/Pris
 import { AuditService } from "../../application/services/AuditService";
 import { CachedAppointmentRepository } from "../../infrastructure/cache/CachedAppointmentRepository";
 import { getRedisClient } from "../../infrastructure/cache/RedisClient";
+import { optionalRepositoryCache } from "../../infrastructure/cache/optionalRepositoryCache";
+import type { IAppointmentRepository } from "../../domain/repositories/IAppointmentRepository";
 
-const appointmentRepository = new CachedAppointmentRepository(
+const appointmentRepository = optionalRepositoryCache<IAppointmentRepository>(
   new PrismaAppointmentRepository(prisma),
-  getRedisClient(),
+  (repository) => new CachedAppointmentRepository(repository, getRedisClient()),
 );
 const auditService = new AuditService(new PrismaAuditLogRepository(prisma));
 
