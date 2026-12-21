@@ -20,7 +20,7 @@ import { CachedPatientRepository } from "../../infrastructure/cache/CachedPatien
 import { getRedisClient } from "../../infrastructure/cache/RedisClient";
 import { optionalRepositoryCache } from "../../infrastructure/cache/optionalRepositoryCache";
 import type { IPatientRepository } from "../../domain/repositories/IPatientRepository";
-import { NotFoundError } from "../../domain/errors/DomainError";
+import { DomainError, NotFoundError } from "../../domain/errors/DomainError";
 
 const patientRepository = optionalRepositoryCache<IPatientRepository>(
   new PrismaPatientRepository(prisma),
@@ -32,6 +32,7 @@ const crypto = new EncryptionService();
 
 export class PatientController {
   async create(req: Request, res: Response, next: NextFunction): Promise<void> {
+    let stage: "patient" | "history" | "medicalRecord" = "patient";
     try {
       const dto = req.body as CreatePatientDTO;
       const userId = (req as Request & { userId: string }).userId;
@@ -57,6 +58,7 @@ export class PatientController {
         );
       if (dto.additionalInfo) lines.push(`Observações: ${dto.additionalInfo}`);
 
+      stage = "history";
       await prisma.patientHistory.create({
         data: {
           patientId: patient.id,
@@ -68,6 +70,7 @@ export class PatientController {
       });
 
       // Cria prontuário inicial automaticamente ao cadastrar o paciente
+      stage = "medicalRecord";
       await new CreateMedicalRecord(medicalRecordRepository).execute({
         patientId: patient.id,
         appointmentId: null,
@@ -80,6 +83,12 @@ export class PatientController {
         data: patient,
       });
     } catch (err) {
+      if (!(err instanceof DomainError) || err.statusCode >= 500) {
+        console.error("[Patients] Falha ao cadastrar", {
+          stage,
+          ...(err instanceof Prisma.PrismaClientKnownRequestError ? { code: err.code } : {}),
+        });
+      }
       next(err);
     }
   }
