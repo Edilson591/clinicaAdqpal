@@ -81,6 +81,7 @@ export class PrismaPatientRepository implements IPatientRepository {
       const row = await this.prisma.patient.findUnique({ where: { cpf: crypto.encrypt(cpf) ?? "" } });
       return row ? toDomain(row) : null;
     } catch (err) {
+      logPatientError("findByCpf", err);
       throw new DomainError(`Erro ao buscar paciente: ${String(err)}`, 500);
     }
   }
@@ -92,6 +93,7 @@ export class PrismaPatientRepository implements IPatientRepository {
       });
       return row ? toDomain(row) : null;
     } catch (err) {
+      logPatientError("findByEmail", err);
       throw new DomainError(`Erro ao buscar paciente: ${String(err)}`, 500);
     }
   }
