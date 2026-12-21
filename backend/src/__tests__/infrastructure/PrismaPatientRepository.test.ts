@@ -1,8 +1,26 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { ConflictError } from "../../domain/errors/DomainError";
 import { PrismaPatientRepository } from "../../infrastructure/repositories/PrismaPatientRepository";
+import { EncryptionService } from "../../infrastructure/services/EncryptionService";
 
 describe("PrismaPatientRepository", () => {
+  it("identifies a protected field failure without logging its value", async () => {
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
+    const decrypt = jest.spyOn(EncryptionService.prototype, "decrypt").mockImplementation(() => {
+      throw new Error("sensitive value");
+    });
+    try {
+      const prisma = { patient: { findUnique: jest.fn().mockResolvedValue({ id: "patient", email: "protected value" }) } } as unknown as PrismaClient;
+      await expect(new PrismaPatientRepository(prisma).findByCpf("12345678900")).rejects.toMatchObject({ statusCode: 500 });
+      expect(log).toHaveBeenCalledWith("[Patients] Falha ao ler campo protegido", { field: "email" });
+      expect(JSON.stringify(log.mock.calls)).not.toContain("protected value");
+      expect(JSON.stringify(log.mock.calls)).not.toContain("sensitive value");
+    } finally {
+      decrypt.mockRestore();
+      log.mockRestore();
+    }
+  });
+
   it("identifies a CPF lookup failure without logging patient data", async () => {
     const log = jest.spyOn(console, "error").mockImplementation(() => {});
     try {

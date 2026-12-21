@@ -45,23 +45,31 @@ function patientConflictMessage(error: unknown): string | null {
 function toDomain(row: any): Patient {
   // support both snake_case (DB) and camelCase (already-mapped) shapes
   const get = (snake: string, camel: string) => row[snake] ?? row[camel];
+  const readProtectedField = (field: string, value: string | null): string | null => {
+    try {
+      return crypto.decrypt(value);
+    } catch (error) {
+      console.error("[Patients] Falha ao ler campo protegido", { field });
+      throw error;
+    }
+  };
 
   return {
     id: get("id", "id"),
     name: get("name", "name"),
-    email: crypto.decrypt(get("email", "email") ?? null),
-    phone: crypto.decrypt(get("phone", "phone") ?? null),
-    cpf: crypto.decrypt(get("cpf", "cpf") ?? null),
+    email: readProtectedField("email", get("email", "email") ?? null),
+    phone: readProtectedField("phone", get("phone", "phone") ?? null),
+    cpf: readProtectedField("cpf", get("cpf", "cpf") ?? null),
     registrationNumber: get("registration_number", "registrationNumber"),
     dateOfBirth: get("date_of_birth", "dateOfBirth") ?? null,
     gender: get("gender", "gender") ?? null,
-    agreement: crypto.decrypt(get("agreement", "agreement") ?? null),
-    street: crypto.decrypt(get("street", "street") ?? null),
-    streetNumber: crypto.decrypt(get("street_number", "streetNumber") ?? null),
-    city: crypto.decrypt(get("city", "city") ?? null),
-    state: crypto.decrypt(get("state", "state") ?? null),
-    zipCode: crypto.decrypt(get("zip_code", "zipCode") ?? null),
-    additionalInfo: crypto.decrypt(get("additional_info", "additionalInfo") ?? null),
+    agreement: readProtectedField("agreement", get("agreement", "agreement") ?? null),
+    street: readProtectedField("street", get("street", "street") ?? null),
+    streetNumber: readProtectedField("streetNumber", get("street_number", "streetNumber") ?? null),
+    city: readProtectedField("city", get("city", "city") ?? null),
+    state: readProtectedField("state", get("state", "state") ?? null),
+    zipCode: readProtectedField("zipCode", get("zip_code", "zipCode") ?? null),
+    additionalInfo: readProtectedField("additionalInfo", get("additional_info", "additionalInfo") ?? null),
     createdAt: get("created_at", "createdAt"),
     updatedAt: get("updated_at", "updatedAt"),
   };
