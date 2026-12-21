@@ -1,4 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
+import { Prisma } from "@prisma/client";
 import { parsePagination } from "../../domain/shared/pagination";
 import type {
   CreatePatientDTO,
@@ -84,6 +85,7 @@ export class PatientController {
   }
 
   async getAll(req: Request, res: Response, next: NextFunction): Promise<void> {
+    let stage: "query" | "processing" = "query";
     try {
       const pagination = parsePagination(req.query);
       const search = req.query.search ? String(req.query.search) : undefined;
@@ -117,6 +119,7 @@ export class PatientController {
         prisma.patient.count({ where }),
       ]);
 
+      stage = "processing";
       const data = rows.map(({ medicalRecords, ...p }) => ({
         ...p,
         email: crypto.decrypt(p.email),
@@ -146,6 +149,10 @@ export class PatientController {
         },
       });
     } catch (err) {
+      console.error("[Patients] Falha ao listar", {
+        stage,
+        ...(err instanceof Prisma.PrismaClientKnownRequestError ? { code: err.code } : {}),
+      });
       next(err);
     }
   }
