@@ -87,7 +87,7 @@ export class EncryptionService {
 
   private gcmDecrypt(payload: string): string {
     const [nonceValue, tagValue, encryptedValue] = payload.split(".");
-    if (!nonceValue || !tagValue || !encryptedValue) throw new Error("Formato de dado criptografado inválido.");
+    if (!nonceValue || !tagValue || encryptedValue === undefined) throw new Error("Formato de dado criptografado inválido.");
     const decipher = crypto.createDecipheriv(this.algorithm, this.key, Buffer.from(nonceValue, "base64url"));
     decipher.setAuthTag(Buffer.from(tagValue, "base64url"));
     return Buffer.concat([
