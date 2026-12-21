@@ -13,6 +13,16 @@ import { EncryptionService } from "../services/EncryptionService";
 
 const crypto = new EncryptionService();
 
+function logPatientError(operation: string, error: unknown): void {
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    console.error("[Patients] Falha no repositório", { operation, category: "DATABASE", code: error.code });
+  } else if (error instanceof Prisma.PrismaClientInitializationError) {
+    console.error("[Patients] Falha no repositório", { operation, category: "DATABASE_CONNECTION" });
+  } else {
+    console.error("[Patients] Falha no repositório", { operation, category: "PROCESSING" });
+  }
+}
+
 function patientConflictMessage(error: unknown): string | null {
   if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== "P2002") {
     return null;
@@ -116,6 +126,7 @@ export class PrismaPatientRepository implements IPatientRepository {
       });
       return rows.map(toDomain);
     } catch (err) {
+      logPatientError("findAll", err);
       throw new DomainError(`Erro ao listar pacientes: ${String(err)}`, 500);
     }
   }
@@ -124,6 +135,7 @@ export class PrismaPatientRepository implements IPatientRepository {
     try {
       return await this.prisma.patient.count({ where: this.buildWhere(filters) });
     } catch (err) {
+      logPatientError("count", err);
       throw new DomainError(`Erro ao contar pacientes: ${String(err)}`, 500);
     }
   }
@@ -154,6 +166,7 @@ export class PrismaPatientRepository implements IPatientRepository {
     } catch (err) {
       const conflictMessage = patientConflictMessage(err);
       if (conflictMessage) throw new ConflictError(conflictMessage);
+      logPatientError("create", err);
       throw new DomainError(`Erro ao criar paciente: ${String(err)}`, 500);
     }
   }
@@ -185,6 +198,7 @@ export class PrismaPatientRepository implements IPatientRepository {
     } catch (err) {
       const conflictMessage = patientConflictMessage(err);
       if (conflictMessage) throw new ConflictError(conflictMessage);
+      logPatientError("update", err);
       throw new DomainError(`Erro ao atualizar paciente: ${String(err)}`, 500);
     }
   }
@@ -193,6 +207,7 @@ export class PrismaPatientRepository implements IPatientRepository {
     try {
       await this.prisma.patient.delete({ where: { id } });
     } catch (err) {
+      logPatientError("delete", err);
       throw new DomainError(`Erro ao deletar paciente: ${String(err)}`, 500);
     }
   }

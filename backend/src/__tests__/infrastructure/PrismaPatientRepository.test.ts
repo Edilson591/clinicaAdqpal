@@ -3,6 +3,23 @@ import { ConflictError } from "../../domain/errors/DomainError";
 import { PrismaPatientRepository } from "../../infrastructure/repositories/PrismaPatientRepository";
 
 describe("PrismaPatientRepository", () => {
+  it("logs only the database error category and code when listing patients fails", async () => {
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const error = new Prisma.PrismaClientKnownRequestError("private patient data", {
+        code: "P2021", clientVersion: "5.22.0",
+      });
+      const prisma = { patient: { findMany: jest.fn().mockRejectedValue(error) } } as unknown as PrismaClient;
+      await expect(new PrismaPatientRepository(prisma).findAll()).rejects.toMatchObject({ statusCode: 500 });
+      expect(log).toHaveBeenCalledWith("[Patients] Falha no repositório", {
+        operation: "findAll", category: "DATABASE", code: "P2021",
+      });
+      expect(JSON.stringify(log.mock.calls)).not.toContain("private patient data");
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it("lets PostgreSQL generate the registration number", async () => {
     const patient = {
       id: "pat-1",
