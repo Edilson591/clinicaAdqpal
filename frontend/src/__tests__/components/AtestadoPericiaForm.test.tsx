@@ -19,7 +19,7 @@ describe("Atestado pra fins de perícia federal", () => {
   it("permite preencher identificação e diagnósticos e reproduz os valores para impressão", () => {
     render(<FormUnderTest />);
     fireEvent.change(screen.getByLabelText("Nome do paciente"), { target: { value: "Maria Silva" } });
-    const diagnoses = ["Dor lombar - M54.5", "Outro diagnóstico - F32", "Diabetes - E11", "Hipertensão - I10"];
+    const diagnoses = ["Dor lombar - M54.5", "Outro diagnóstico - F32", "Diabetes - E11", "Hipertensão - I10", "Asma - J45", "Enxaqueca - G43", "Anemia - D64"];
     diagnoses.forEach((diagnosis, index) => {
       fireEvent.change(screen.getByLabelText(`Diagnóstico e CID 10 ${index + 1}`), { target: { value: diagnosis } });
     });

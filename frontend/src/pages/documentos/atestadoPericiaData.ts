@@ -6,5 +6,5 @@ export interface AtestadoData {
 }
 
 export function emptyAtestado(): AtestadoData {
-  return { patient: "", document: "", diagnoses: ["", "", "", ""], exams: "", examDetails: "", consequences: "", incapacity: "", incapacityReason: "", irreversible: "", rest: "", place: "", date: "", doctor: "", crm: "" };
+  return { patient: "", document: "", diagnoses: ["", "", "", "", "", "", ""], exams: "", examDetails: "", consequences: "", incapacity: "", incapacityReason: "", irreversible: "", rest: "", place: "", date: "", doctor: "", crm: "" };
 }

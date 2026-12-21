@@ -24,7 +24,7 @@
   width: 100%;
   flex: 1;
   height: 5mm;
-  padding: 0 1mm;
+  padding: 0;
   border: 0;
   border-bottom: 1px solid #555;
   border-radius: 0;
@@ -40,7 +40,7 @@
 .atestado-multiline { position: relative; }
 .atestado-lines { position: absolute; inset: 0 0 auto; pointer-events: none; }
 .atestado-lines > div { box-sizing: border-box; height: 5mm; border-bottom: 1px solid #777; }
-.atestado-multiline textarea { position: relative; box-sizing: border-box; display: block; width: 100%; min-height: inherit; padding: 0; resize: none; border: 0; border-radius: 0; background: transparent; color: #000; font: 10pt/5mm Arial, sans-serif; }
+.atestado-multiline textarea { position: relative; box-sizing: border-box; display: block; width: 100%; height: 100%; overflow: hidden; padding: 0; resize: none; border: 0; border-radius: 0; background: transparent; color: #000; font: 10pt/5mm Arial, sans-serif; }
 .atestado-multiline textarea:disabled { opacity: 1; }
 .atestado-print-value { display: none; }
 .atestado-declaracao { margin-top: 5mm !important; }
@@ -64,8 +64,8 @@
     -webkit-print-color-adjust: exact;
   }
   .atestado-paper input:not([type="radio"]), .atestado-paper textarea { display: none; }
-  .atestado-paper .atestado-print-value { display: block; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .atestado-identificacao .atestado-print-value, .atestado-diagnostico .atestado-print-value { box-sizing: border-box; flex: 1; min-height: 5mm; padding: 0 1mm; border-bottom: 1px solid #555; }
+  .atestado-paper .atestado-print-value { display: block; min-width: 0; white-space: nowrap; overflow: hidden; }
+  .atestado-identificacao .atestado-print-value, .atestado-diagnostico .atestado-print-value { box-sizing: border-box; flex: 1; min-height: 5mm; padding: 0; border-bottom: 1px solid #555; }
   .atestado-local-data .atestado-print-value, .atestado-medico .atestado-print-value { min-height: 5mm; border-bottom: 1px solid #555; }
-  .atestado-multiline .atestado-print-value { position: relative; min-height: inherit; font: 10pt/5mm Arial, sans-serif; }
+  .atestado-multiline .atestado-print-value { position: relative; height: 100%; white-space: pre-wrap; overflow-wrap: anywhere; font: 10pt/5mm Arial, sans-serif; }
 }
