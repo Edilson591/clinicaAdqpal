@@ -1,4 +1,5 @@
 import "dotenv/config";
+import "./src/config/startupDiagnostics";
 import app from "./src/interfaces/http/app";
 import { startNotificationWorker } from "./src/infrastructure/queue/NotificationWorker";
 import { startNotificationOutboxDispatcher } from "./src/infrastructure/queue/NotificationOutboxDispatcher";

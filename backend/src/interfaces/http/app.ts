@@ -1,4 +1,5 @@
 import express from "express";
+import { randomUUID } from "crypto";
 import morgan from "morgan";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
@@ -33,6 +34,13 @@ import cors from "cors";
 import { swaggerSpec } from "./swagger";
 
 const app = express();
+
+app.use((_req, res, next) => {
+  const requestId = randomUUID();
+  res.locals.requestId = requestId;
+  res.setHeader("X-Request-Id", requestId);
+  next();
+});
 
 // TRUST_PROXY deve ser configurado por ambiente:
 //   "1"        → 1 hop (Railway, Render, Vercel, Heroku)
@@ -82,6 +90,7 @@ app.use(
   cors({
     origin: allowedOrigins,
     credentials: true,
+    exposedHeaders: ["X-Request-Id"],
     allowedHeaders: [
       "Content-Type",
       "Authorization",
