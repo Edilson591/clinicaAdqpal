@@ -3,6 +3,21 @@ import { ConflictError } from "../../domain/errors/DomainError";
 import { PrismaPatientRepository } from "../../infrastructure/repositories/PrismaPatientRepository";
 
 describe("PrismaPatientRepository", () => {
+  it("identifies a CPF lookup failure without logging patient data", async () => {
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const prisma = { patient: { findUnique: jest.fn().mockRejectedValue(new Error("sensitive value")) } } as unknown as PrismaClient;
+      await expect(new PrismaPatientRepository(prisma).findByCpf("12345678900")).rejects.toMatchObject({ statusCode: 500 });
+      expect(log).toHaveBeenCalledWith("[Patients] Falha no repositório", {
+        operation: "findByCpf", stage: "query", category: "PROCESSING",
+      });
+      expect(JSON.stringify(log.mock.calls)).not.toContain("12345678900");
+      expect(JSON.stringify(log.mock.calls)).not.toContain("sensitive value");
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it("logs only the database error category and code when listing patients fails", async () => {
     const log = jest.spyOn(console, "error").mockImplementation(() => {});
     try {

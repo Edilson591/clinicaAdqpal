@@ -13,13 +13,16 @@ import { EncryptionService } from "../services/EncryptionService";
 
 const crypto = new EncryptionService();
 
-function logPatientError(operation: string, error: unknown): void {
+function logPatientError(operation: string, error: unknown, stage?: string): void {
+  const details = { operation, ...(stage ? { stage } : {}) };
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
-    console.error("[Patients] Falha no repositório", { operation, category: "DATABASE", code: error.code });
+    console.error("[Patients] Falha no repositório", { ...details, category: "DATABASE", code: error.code });
   } else if (error instanceof Prisma.PrismaClientInitializationError) {
-    console.error("[Patients] Falha no repositório", { operation, category: "DATABASE_CONNECTION" });
+    console.error("[Patients] Falha no repositório", { ...details, category: "DATABASE_CONNECTION" });
+  } else if (error instanceof Prisma.PrismaClientValidationError) {
+    console.error("[Patients] Falha no repositório", { ...details, category: "DATABASE_VALIDATION" });
   } else {
-    console.error("[Patients] Falha no repositório", { operation, category: "PROCESSING" });
+    console.error("[Patients] Falha no repositório", { ...details, category: "PROCESSING" });
   }
 }
 
@@ -77,11 +80,15 @@ export class PrismaPatientRepository implements IPatientRepository {
   }
 
   async findByCpf(cpf: string): Promise<Patient | null> {
+    let stage = "prepare";
     try {
-      const row = await this.prisma.patient.findUnique({ where: { cpf: crypto.encrypt(cpf) ?? "" } });
+      const encryptedCpf = crypto.encrypt(cpf) ?? "";
+      stage = "query";
+      const row = await this.prisma.patient.findUnique({ where: { cpf: encryptedCpf } });
+      stage = "result";
       return row ? toDomain(row) : null;
     } catch (err) {
-      logPatientError("findByCpf", err);
+      logPatientError("findByCpf", err, stage);
       throw new DomainError(`Erro ao buscar paciente: ${String(err)}`, 500);
     }
   }
