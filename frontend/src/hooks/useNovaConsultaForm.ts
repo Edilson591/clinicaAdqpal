@@ -50,7 +50,7 @@ export function useNovaConsultaForm() {
   const { mutate: createAppointment, isPending: isLoading } =
     useCreateAppointment();
     const { data: patient } = usePatient(form.watch("patientId"));
-  const { mutate: sendWhatsApp } = useSendWhatsApp();
+  const { mutateAsync: sendWhatsApp } = useSendWhatsApp();
 
   const onSubmit = form.handleSubmit((data: NovaConsultaInput) => {
     setGeneralError(null);
@@ -84,17 +84,24 @@ export function useNovaConsultaForm() {
         notes: data.notes ?? null,
       },
       {
-        onSuccess: (appointment) => {
+        onSuccess: async (appointment) => {
           const phone = patient?.phone;
+          let whatsappNotificationError: string | undefined;
           if (phone) {
             const phoneInternational = formatToInternationalPhone(patient?.phone ?? "")
-            sendWhatsApp({
-              id: appointment.id,
-              data: { telefone: phoneInternational, channels: ["whatsapp"] },
-            });
+            try {
+              await sendWhatsApp({
+                id: appointment.id,
+                data: { telefone: phoneInternational, channels: ["whatsapp"] },
+              });
+            } catch {
+              whatsappNotificationError = "A consulta foi agendada, mas a notificação por WhatsApp não foi enviada.";
+            }
           }
           form.reset();
-          navigate("/agenda");
+          navigate("/agenda", {
+            state: whatsappNotificationError ? { whatsappNotificationError } : undefined,
+          });
         },
         onError: (error) => {
           setGeneralError(

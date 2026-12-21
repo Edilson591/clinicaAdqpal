@@ -55,6 +55,7 @@
     { "source": "/configuracoes/usuarios", "destination": "/index.html" },
     { "source": "/configuracoes/usuarios/novo", "destination": "/index.html" },
     { "source": "/configuracoes/usuarios/:id/editar", "destination": "/index.html" },
+    { "source": "/configuracoes/implementacoes", "destination": "/index.html" },
     { "source": "/perfil", "destination": "/index.html" },
     { "source": "/financeiro", "destination": "/index.html" },
     { "source": "/financeiro/nova", "destination": "/index.html" },

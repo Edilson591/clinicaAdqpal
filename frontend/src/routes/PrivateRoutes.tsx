@@ -34,6 +34,8 @@ import { RhGuard } from "../components/ui/RhGuard";
 import { FinanceiroGuard } from "../components/ui/FinanceiroGuard";
 import { DocumentosGuard } from "../components/ui/DocumentosGuard";
 import FiliacaoPage from "../pages/filiacao/FiliacaoPage";
+import ImplementacoesPage from "../pages/configuracao/ImplementacoesPage";
+import { IntegrationsGuard } from "../components/ui/IntegrationsGuard";
 
 export const privateRoutes = (
   <Route element={<ProtectedRoute />}>
@@ -57,6 +59,9 @@ export const privateRoutes = (
         <Route path="/documentos/atestado-pericia" element={<AtestadoPericiaPage />} />
         <Route path="/documentos/receituario" element={<ReceituarioPage />} />
         <Route path="/documentos/administrativo" element={<AdministrativoPage />} />
+      </Route>
+      <Route element={<IntegrationsGuard />}>
+        <Route path="/configuracoes/implementacoes" element={<ImplementacoesPage />} />
       </Route>
       <Route element={<NotaFiscalGuard />}>
         {/* <Route path="/notas-fiscais" element={<NotasFiscaisPage />} /> */}

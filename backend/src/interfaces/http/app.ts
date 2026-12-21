@@ -22,6 +22,8 @@ import patientNotaFiscalRoutes from "../routes/patientNotaFiscalRoutes";
 import susProcedureRoutes from "../routes/susProcedureRoutes";
 import internalRoutes from "../routes/internalRoutes";
 import privacyRoutes from "../routes/privacyRoutes";
+import whatsappIntegrationRoutes from "../routes/whatsappIntegrationRoutes";
+import evolutionWebhookRoutes from "../routes/evolutionWebhookRoutes";
 import {
   boletoRoutes,
   dashboardRoutes as boletoDashboardRoutes,
@@ -92,6 +94,9 @@ app.use(
     ],
   }),
 );
+
+// Webhook servidor-servidor: autentica antes de ler o corpo e usa limite próprio.
+app.use("/webhooks/evolution", evolutionWebhookRoutes);
 
 // ── Cookie parser (necessário para ler req.cookies no authMiddleware) ─────────
 app.use(cookieParser());
@@ -431,6 +436,7 @@ app.use("/internal", internalRoutes);
 app.use("/privacy", privacyRoutes);
 app.use("/boletos", boletoRoutes);
 app.use("/dashboard", boletoDashboardRoutes);
+app.use("/integrations/whatsapp", whatsappIntegrationRoutes);
 
 
 

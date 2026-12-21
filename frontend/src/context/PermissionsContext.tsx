@@ -10,6 +10,8 @@ interface PermissionsContextValue {
   canAccessNotas: boolean;
   canAccessRh: boolean;
   canAccessDocumentos: boolean;
+  /** Usuário pode consultar e operar integrações administrativas */
+  canManageIntegrations: boolean;
 }
 
 export const PermissionsContext = createContext<PermissionsContextValue>({
@@ -18,6 +20,7 @@ export const PermissionsContext = createContext<PermissionsContextValue>({
   canAccessNotas: false,
   canAccessRh: false,
   canAccessDocumentos: false,
+  canManageIntegrations: false,
 });
 
 

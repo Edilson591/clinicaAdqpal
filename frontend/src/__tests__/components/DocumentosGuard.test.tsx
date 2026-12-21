@@ -29,6 +29,7 @@ function renderGuard(canAccess: boolean) {
     canAccessNotas: false,
     canAccessRh: false,
     canAccessDocumentos: canAccess,
+    canManageIntegrations: false,
   });
 
   render(

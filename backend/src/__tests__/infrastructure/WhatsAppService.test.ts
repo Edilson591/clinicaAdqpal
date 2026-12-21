@@ -11,7 +11,7 @@ describe("WhatsAppService", () => {
     process.env.EVOLUTION_API_URL = "https://evolution.example.com";
     process.env.EVOLUTION_API_KEY = "test-api-key";
     process.env.EVOLUTION_INSTANCE = "clinica";
-    mockedAxios.post.mockReset();
+    mockedAxios.request.mockReset();
   });
 
   it.each([
@@ -28,11 +28,11 @@ describe("WhatsAppService", () => {
     await expect(
       service.sendTextMessage({ number: "123", text: "Mensagem" }),
     ).rejects.toBeInstanceOf(DomainError);
-    expect(mockedAxios.post).not.toHaveBeenCalled();
+    expect(mockedAxios.request).not.toHaveBeenCalled();
   });
 
   it("sends the Evolution API 2.3 payload", async () => {
-    mockedAxios.post.mockResolvedValue({ data: { key: { id: "message-1" } } });
+    mockedAxios.request.mockResolvedValue({ data: { key: { id: "message-1" } } });
     const service = new WhatsAppService();
 
     await service.sendTextMessage({
@@ -40,18 +40,37 @@ describe("WhatsAppService", () => {
       text: "Mensagem de teste",
     });
 
-    expect(mockedAxios.post).toHaveBeenCalledWith(
-      "https://evolution.example.com/message/sendText/clinica",
-      {
+    expect(mockedAxios.request).toHaveBeenCalledWith(
+      expect.objectContaining({
+        method: "POST",
+        baseURL: "https://evolution.example.com",
+        url: "/message/sendText/clinica",
+        data: {
         number: "5582999991234",
         text: "Mensagem de teste",
         delay: 1200,
         linkPreview: false,
-      },
-      expect.objectContaining({
+        },
         headers: expect.objectContaining({ apikey: "test-api-key" }),
         timeout: 15_000,
       }),
     );
+  });
+
+  it("sanitizes provider failures", async () => {
+    const consoleError = jest.spyOn(console, "error").mockImplementation();
+    mockedAxios.request.mockRejectedValue({
+      response: { status: 500, data: { token: "secret", number: "5582999991234" } },
+    });
+
+    await expect(
+      new WhatsAppService().sendTextMessage({ number: "(82) 99999-1234", text: "Mensagem" }),
+    ).rejects.toMatchObject({ message: "Falha ao enviar mensagem WhatsApp.", statusCode: 502 });
+    expect(consoleError).toHaveBeenCalledWith(
+      "[WhatsApp] Falha sanitizada ao enviar mensagem pela Evolution API.",
+    );
+    expect(JSON.stringify(consoleError.mock.calls)).not.toContain("secret");
+    expect(JSON.stringify(consoleError.mock.calls)).not.toContain("5582999991234");
+    consoleError.mockRestore();
   });
 });

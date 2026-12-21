@@ -1,6 +1,7 @@
-import axios, { type AxiosError } from "axios";
 import { DomainError } from "../../domain/errors/DomainError";
 import { INotificationService } from "../../domain/services/INotificationService";
+import { requireEvolutionConfig } from "../../config/evolution";
+import { EvolutionClient } from "./EvolutionClient";
 
 // =============================================================================
 // EVOLUTION API SERVICE
@@ -13,22 +14,10 @@ export interface WhatsAppMessage {
 }
 
 export class WhatsAppService implements INotificationService {
-  private readonly apiUrl: string;
-  private readonly token: string;
+  private readonly client: EvolutionClient;
 
   constructor() {
-    const EVOLUTION_API_URL = process.env.EVOLUTION_API_URL;
-    const EVOLUTION_API_KEY = process.env.EVOLUTION_API_KEY;
-    const INSTANCE = process.env.EVOLUTION_INSTANCE;
-
-    if (!EVOLUTION_API_URL || !EVOLUTION_API_KEY || !INSTANCE) {
-      throw new Error(
-        "Variáveis EVOLUTION_API_URL, EVOLUTION_API_KEY e EVOLUTION_INSTANCE são obrigatórias",
-      );
-    }
-
-    this.apiUrl = `${EVOLUTION_API_URL}/message/sendText/${encodeURIComponent(INSTANCE)}`;
-    this.token = EVOLUTION_API_KEY;
+    this.client = new EvolutionClient(requireEvolutionConfig());
   }
 
   /**
@@ -57,48 +46,10 @@ export class WhatsAppService implements INotificationService {
     const normalizedPhone = WhatsAppService.normalizePhone(message.number);
 
     try {
-      await axios.post(
-        this.apiUrl,
-        {
-          number: normalizedPhone,
-          text: message.text,
-          delay: 1200,
-          linkPreview: false,
-        },
-        {
-          headers: {
-            apikey: this.token,
-            "Content-Type": "application/json",
-            "skip-browser-warning": "true",
-          },
-          timeout: 15_000,
-        },
-      );
-    } catch (err) {
-      const axiosErr = err as AxiosError;
-      let apiMessage = axiosErr.message;
-
-      if (axiosErr.response) {
-        const data =
-          typeof axiosErr.response.data === "string"
-            ? axiosErr.response.data
-            : JSON.stringify(axiosErr.response.data, null, 2);
-        apiMessage = `HTTP ${axiosErr.response.status}: ${data}`;
-        console.error(
-          `[WhatsApp] falha ao enviar para ${normalizedPhone}:
-  status: ${axiosErr.response.status}
-  data: ${data}`,
-        );
-      } else {
-        console.error(
-          `[WhatsApp] falha ao enviar para ${normalizedPhone}: ${apiMessage}`,
-        );
-      }
-
-      throw new DomainError(
-        `Falha ao enviar mensagem WhatsApp: ${apiMessage}`,
-        502,
-      );
+      await this.client.sendText(normalizedPhone, message.text);
+    } catch {
+      console.error("[WhatsApp] Falha sanitizada ao enviar mensagem pela Evolution API.");
+      throw new DomainError("Falha ao enviar mensagem WhatsApp.", 502);
     }
   }
 }

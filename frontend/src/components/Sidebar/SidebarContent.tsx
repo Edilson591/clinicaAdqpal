@@ -17,7 +17,7 @@ interface SidebarContentProps {
 
 function SidebarContent({ expanded, user, logout }: SidebarContentProps) {
   const { pathname } = useLocation();
-  const { canAccessDocumentos, canAccessFinanceiro, canAccessRh, canAccessUsers } = usePermissions();
+  const { canAccessDocumentos, canAccessFinanceiro, canAccessRh, canAccessUsers, canManageIntegrations } = usePermissions();
 
   // Inicializa aberto se algum filho estiver ativo
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>(() => {
@@ -92,7 +92,10 @@ function SidebarContent({ expanded, user, logout }: SidebarContentProps) {
                 {/* Sub-itens */}
                 {expanded && isOpen && (
                   <div className="mt-0.5 flex flex-col gap-0.5">
-                    {children.map(({ label: cLabel, icon: CIcon, path: cPath }) => (
+                    {children
+                      .filter((child) => !child.usersOnly || canAccessUsers)
+                      .filter((child) => !child.integrationsOnly || canManageIntegrations)
+                      .map(({ label: cLabel, icon: CIcon, path: cPath }) => (
                       <NavLink
                         key={cPath}
                         to={cPath}

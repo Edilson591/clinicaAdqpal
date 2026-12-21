@@ -22,6 +22,7 @@ import { FormHeader } from "../../components/Form/FormHeader";
 import { FormCard } from "../../components/Form/FormCard";
 import { FormSection } from "../../components/Form/FormSection";
 import { InputGroup } from "../../components/ui/Input";
+import { WhatsAppOperationalWarning } from "../../components/WhatsApp/WhatsAppOperationalWarning";
 
 // ── Page content ──────────────────────────────────────────────────────────────
 
@@ -90,6 +91,7 @@ function NovaConsultaContent() {
 
       {/* Form card */}
       <FormCard>
+        <WhatsAppOperationalWarning />
         {generalError && (
           <div className="mb-5">
             <ErrorAlert message={generalError} />

@@ -345,21 +345,21 @@ model AuditLog {
 }
 
 model PrivacyRequest {
-  id                 String                 @id @default(uuid())
-  protocol           String                 @unique
-  accessTokenHash    String                 @map("access_token_hash")
-  requesterName      String                 @map("requester_name")
-  requesterEmail     String                 @map("requester_email")
-  subjectType        PrivacySubjectType     @map("subject_type")
-  requestType        PrivacyRequestType     @map("request_type")
+  id                 String                @id @default(uuid())
+  protocol           String                @unique
+  accessTokenHash    String                @map("access_token_hash")
+  requesterName      String                @map("requester_name")
+  requesterEmail     String                @map("requester_email")
+  subjectType        PrivacySubjectType    @map("subject_type")
+  requestType        PrivacyRequestType    @map("request_type")
   description        String?
   status             PrivacyRequestStatus  @default(RECEIVED)
-  identityVerifiedAt DateTime?              @map("identity_verified_at")
-  decisionReason     String?                @map("decision_reason")
-  assignedTo         String?                @map("assigned_to")
-  completedAt        DateTime?              @map("completed_at")
-  createdAt          DateTime               @default(now()) @map("created_at")
-  updatedAt          DateTime               @updatedAt @map("updated_at")
+  identityVerifiedAt DateTime?             @map("identity_verified_at")
+  decisionReason     String?               @map("decision_reason")
+  assignedTo         String?               @map("assigned_to")
+  completedAt        DateTime?             @map("completed_at")
+  createdAt          DateTime              @default(now()) @map("created_at")
+  updatedAt          DateTime              @updatedAt @map("updated_at")
   events             PrivacyRequestEvent[]
 
   @@index([status, createdAt])
@@ -381,16 +381,16 @@ model PrivacyRequestEvent {
 }
 
 model RetentionPolicy {
-  id            String          @id @default(uuid())
+  id            String            @id @default(uuid())
   category      RetentionCategory @unique
-  retentionDays Int?            @map("retention_days")
-  legalBasis    String          @map("legal_basis")
+  retentionDays Int?              @map("retention_days")
+  legalBasis    String            @map("legal_basis")
   criteria      String
   action        RetentionAction
-  enabled       Boolean         @default(false)
-  lastRunAt     DateTime?       @map("last_run_at")
-  createdAt     DateTime        @default(now()) @map("created_at")
-  updatedAt     DateTime        @updatedAt @map("updated_at")
+  enabled       Boolean           @default(false)
+  lastRunAt     DateTime?         @map("last_run_at")
+  createdAt     DateTime          @default(now()) @map("created_at")
+  updatedAt     DateTime          @updatedAt @map("updated_at")
   runs          RetentionRun[]
 
   @@map("retention_policies")
@@ -412,11 +412,11 @@ model RetentionRun {
 }
 
 model SecurityIncident {
-  id                    String                 @id @default(uuid())
+  id                    String                  @id @default(uuid())
   title                 String
   summary               String
   severity              IncidentSeverity
-  status                IncidentStatus         @default(OPEN)
+  status                IncidentStatus          @default(OPEN)
   occurredAt            DateTime?               @map("occurred_at")
   discoveredAt          DateTime                @map("discovered_at")
   notificationDeadline  DateTime                @map("notification_deadline")
@@ -461,6 +461,20 @@ model SusProcedure {
   updatedAt  DateTime @updatedAt @map("updated_at")
 
   @@map("sus_procedures")
+}
+
+model EvolutionWhatsappState {
+  id           String                   @id @default(uuid())
+  environment  String
+  instanceName String                   @map("instance_name")
+  status       WhatsappConnectionStatus
+  checkedAt    DateTime                 @map("checked_at")
+  lastSignalAt DateTime?                @map("last_signal_at")
+  createdAt    DateTime                 @default(now()) @map("created_at")
+  updatedAt    DateTime                 @updatedAt @map("updated_at")
+
+  @@unique([environment, instanceName])
+  @@map("evolution_whatsapp_states")
 }
 
 enum AppointmentStatus {
@@ -605,4 +619,14 @@ enum IncidentStatus {
   CONTAINED
   UNDER_REVIEW
   CLOSED
+}
+
+enum WhatsappConnectionStatus {
+  NOT_CONFIGURED
+  INSTANCE_NOT_FOUND
+  DISCONNECTED
+  CONNECTING
+  CONNECTED
+  UNAVAILABLE
+  ERROR
 }

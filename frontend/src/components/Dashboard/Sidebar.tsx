@@ -12,6 +12,7 @@ import {
   FileSignature,
   Files,
   HandCoins,
+  Blocks,
   // Receipt,
   type LucideIcon,
 } from "lucide-react";
@@ -24,6 +25,8 @@ export interface NavChild {
   label: string;
   icon: LucideIcon;
   path: string;
+  usersOnly?: boolean;
+  integrationsOnly?: boolean;
 }
 
 export interface NavItem {
@@ -65,7 +68,8 @@ export const navItems: NavItem[] = [
     path: "/configuracoes",
     usersOnly: true,
     children: [
-      { label: "Usuários", icon: UserCog, path: "/configuracoes/usuarios" },
+      { label: "Usuários", icon: UserCog, path: "/configuracoes/usuarios", usersOnly: true },
+      { label: "Implementações", icon: Blocks, path: "/configuracoes/implementacoes", integrationsOnly: true },
     ],
   },
 ];

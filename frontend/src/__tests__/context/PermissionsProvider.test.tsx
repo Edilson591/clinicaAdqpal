@@ -30,7 +30,12 @@ function UsersDisplay() {
   return <div data-testid="result-users">{canAccessUsers ? 'allowed' : 'denied'}</div>;
 }
 
-function renderWithRole(roleId: number | null, display: 'financeiro' | 'documentos' | 'rh' | 'users' = 'financeiro') {
+function IntegrationsDisplay() {
+  const { canManageIntegrations } = usePermissions();
+  return <div data-testid="result-integrations">{canManageIntegrations ? 'allowed' : 'denied'}</div>;
+}
+
+function renderWithRole(roleId: number | null, display: 'financeiro' | 'documentos' | 'rh' | 'users' | 'integrations' = 'financeiro') {
   vi.mocked(useAuth).mockReturnValue({
     user: roleId !== null ? ({ id: 'u1', roleId } as ReturnType<typeof useAuth>['user']) : null,
     token: 'tok',
@@ -40,7 +45,7 @@ function renderWithRole(roleId: number | null, display: 'financeiro' | 'document
 
   render(
     <PermissionsProvider>
-      {display === 'financeiro' ? <FinanceiroDisplay /> : display === 'rh' ? <RhDisplay /> : display === 'users' ? <UsersDisplay /> : <DocumentosDisplay />}
+      {display === 'financeiro' ? <FinanceiroDisplay /> : display === 'rh' ? <RhDisplay /> : display === 'users' ? <UsersDisplay /> : display === 'integrations' ? <IntegrationsDisplay /> : <DocumentosDisplay />}
     </PermissionsProvider>,
   );
 }
@@ -79,6 +84,18 @@ describe('PermissionsProvider — canAccessFinanceiro', () => {
   it('denies access when user is null', () => {
     renderWithRole(null, 'financeiro');
     expect(screen.getByTestId('result-financeiro').textContent).toBe('denied');
+  });
+});
+
+describe('PermissionsProvider — canManageIntegrations', () => {
+  it('grants access only to ADMIN', () => {
+    renderWithRole(USER_ROLES.ADMIN, 'integrations');
+    expect(screen.getByTestId('result-integrations')).toHaveTextContent('allowed');
+  });
+
+  it('denies access to IT_SUPPORT', () => {
+    renderWithRole(USER_ROLES.IT_SUPPORT, 'integrations');
+    expect(screen.getByTestId('result-integrations')).toHaveTextContent('denied');
   });
 });
 

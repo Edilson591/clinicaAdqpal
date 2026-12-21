@@ -23,5 +23,5 @@ ErrorDocument 404 /404.html
   RewriteRule ^index\.html$ - [L]
   # Only application routes are rewritten. Missing files and unknown routes
   # are left to Apache so that ErrorDocument receives a real 404 status.
-  RewriteRule ^(login|auth2fa|esqueceu-a-senha(/sucesso)?|reset-password(/(sucesso|expirado))?|politica-de-privacidade|termos-de-uso|politica-de-cookies|privacidade/solicitacao|dashboard|pacientes(/(novo|[^/]+/(editar|historico)))?|agenda(/nova)?|prontuarios(/(novo|[^/]+/editar))?|documentos/(apac|aih|atestado-pericia|receituario|administrativo)|rh(/(novo|[^/]+/editar))?|configuracoes/usuarios(/(novo|[^/]+/editar))?|perfil|financeiro(/(nova|transacoes))?|filiacao)/?$ /index.html [L,NC]
+  RewriteRule ^(login|auth2fa|esqueceu-a-senha(/sucesso)?|reset-password(/(sucesso|expirado))?|politica-de-privacidade|termos-de-uso|politica-de-cookies|privacidade/solicitacao|dashboard|pacientes(/(novo|[^/]+/(editar|historico)))?|agenda(/nova)?|prontuarios(/(novo|[^/]+/editar))?|documentos/(apac|aih|atestado-pericia|receituario|administrativo)|rh(/(novo|[^/]+/editar))?|configuracoes/(implementacoes|usuarios(/(novo|[^/]+/editar))?)|perfil|financeiro(/(nova|transacoes))?|filiacao)/?$ /index.html [L,NC]
 </IfModule>

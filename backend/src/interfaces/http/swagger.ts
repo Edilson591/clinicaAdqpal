@@ -28,6 +28,12 @@ export const swaggerSpec: swaggerUi.JsonObject = {
         scheme: "bearer",
         description: "Token interno definido em SYNC_SECRET",
       },
+      evolutionWebhookSecret: {
+        type: "apiKey",
+        in: "header",
+        name: "X-Evolution-Webhook-Secret",
+        description: "Segredo servidor-servidor configurado na Evolution API",
+      },
     },
     schemas: {
       // ─── Error ──────────────────────────────────────────────────────────
@@ -603,6 +609,23 @@ export const swaggerSpec: swaggerUi.JsonObject = {
           updatedAt: { type: "string", format: "date-time" },
         },
       },
+      WhatsappIntegrationStatus: {
+        type: "object",
+        properties: {
+          status: {
+            type: "string",
+            enum: ["NOT_CONFIGURED", "INSTANCE_NOT_FOUND", "DISCONNECTED", "CONNECTING", "CONNECTED", "UNAVAILABLE", "ERROR"],
+          },
+          instanceName: { type: "string", nullable: true },
+          account: {
+            type: "object",
+            nullable: true,
+            properties: { maskedNumber: { type: "string", example: "***1234" } },
+          },
+          checkedAt: { type: "string", format: "date-time" },
+          qrCode: { type: "string", nullable: true, description: "QR transitório; retornado apenas pela ação de conexão." },
+        },
+      },
     },
   },
   paths: {
@@ -628,6 +651,87 @@ export const swaggerSpec: swaggerUi.JsonObject = {
               },
             },
           },
+        },
+      },
+    },
+
+    "/webhooks/evolution": {
+      post: {
+        tags: ["Integrations"],
+        summary: "Recebe sinais de conexão da Evolution API",
+        security: [{ evolutionWebhookSecret: [] }],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                required: ["event", "instance"],
+                properties: {
+                  event: { type: "string", enum: ["connection.update", "qrcode.updated"] },
+                  instance: { type: "string" },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          "204": { description: "Sinal autenticado e reconciliado" },
+          "401": { description: "Segredo inválido" },
+          "413": { description: "Payload maior que 16 KB" },
+          "415": { description: "Content-Type não suportado" },
+          "422": { description: "Evento inválido" },
+        },
+      },
+    },
+
+    "/integrations/whatsapp/status": {
+      get: {
+        tags: ["Integrations"],
+        summary: "Consulta o estado administrativo do WhatsApp",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Estado reconciliado", content: { "application/json": { schema: { type: "object", properties: { success: { type: "boolean" }, data: { $ref: "#/components/schemas/WhatsappIntegrationStatus" } } } } } },
+          "403": { description: "Acesso exclusivo de administrador" },
+        },
+      },
+    },
+
+    "/integrations/whatsapp/operational-status": {
+      get: {
+        tags: ["Integrations"],
+        summary: "Consulta o estado resumido para agendamentos",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Estado operacional sem dados administrativos" },
+          "403": { description: "Perfil não autorizado a criar agendamentos" },
+        },
+      },
+    },
+
+    "/integrations/whatsapp/connect": {
+      post: {
+        tags: ["Integrations"],
+        summary: "Inicia a conexão da instância existente",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Estado reconciliado e QR transitório, quando disponível" },
+          "403": { description: "Acesso exclusivo de administrador" },
+          "409": { description: "Instância configurada não encontrada" },
+          "503": { description: "Integração indisponível" },
+        },
+      },
+    },
+
+    "/integrations/whatsapp/disconnect": {
+      post: {
+        tags: ["Integrations"],
+        summary: "Encerra a sessão sem excluir a instância",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Estado reconciliado após logout" },
+          "403": { description: "Acesso exclusivo de administrador" },
+          "503": { description: "Integração indisponível" },
         },
       },
     },
