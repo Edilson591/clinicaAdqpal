@@ -1,4 +1,4 @@
-name: Deploy Frontend - Hostinger
+name: Deploy Frontend - Cloudflare Pages
 
 on:
   push:
@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  deployments: write
 
 concurrency:
   group: deploy-frontend-production
@@ -51,16 +52,9 @@ jobs:
           VITE_API_CID_URL: ${{ vars.VITE_API_CID_URL }}
         run: npm run build
 
-      - name: Deploy para Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Publicar no Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          local-dir: ./frontend/dist/
-          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
-          dangerous-clean-slate: false
-          timeout: 120000
-          log-level: verbose
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy frontend/dist --project-name=adqpal
